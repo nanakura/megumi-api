@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { CreateChatDto } from './dto/create-chat.dto';
 import OpenAI from 'openai';
 import { ChatCompletionChunk } from 'openai/resources/chat/completions';
@@ -8,10 +9,10 @@ import { Stream } from 'openai/streaming';
 export class ChatService {
   private openai: OpenAI;
 
-  constructor() {
+  constructor(private configService: ConfigService) {
     this.openai = new OpenAI({
-      apiKey: process.env.APIKEY,
-      baseURL: process.env.BASE_URL,
+      apiKey: this.configService.get<string>('APIKEY'),
+      baseURL: this.configService.get<string>('BASE_URL'),
     });
   }
 
